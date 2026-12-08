@@ -1,34 +1,53 @@
-# **Digit Recognition**
+# DigitRecognition
 
-This project demonstrates a machine learning model built using TensorFlow and Keras to classify handwritten digits from the MNIST dataset. The dataset contains 28x28 pixel images of handwritten digits, and the model is trained to predict the correct digit label based on these images. The application performs data loading, normalization, model training, evaluation, and prediction.
+A neural network that classifies handwritten digits from MNIST.
 
-![TensorFlow Badge](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Python Badge](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+## Overview
+
+DigitRecognition builds and trains a feedforward neural network with TensorFlow and Keras on the MNIST dataset of 28x28 pixel images, evaluates it, and compares random predictions with the true labels.
 
 ## Features
 
-- **MNIST Dataset**: Uses the MNIST dataset containing images of handwritten digits (0-9) for training and testing.
-- **Model Training**: Builds and trains a neural network model to classify the digits.
-- **Data Normalization**: Normalizes image data to improve model training.
-- **Evaluation**: Evaluates the model on both training and testing datasets to check accuracy.
-- **Random Prediction**: Makes random predictions and compares them with actual labels to demonstrate the model's performance.
+- Loads MNIST through TensorFlow Datasets
+- Normalizes pixel values to the range 0 to 1
+- Builds and trains a Keras model
+- Evaluates the model on training and test data
+- Shows random predictions next to the actual labels
 
-## Technology Stack
+## Tech Stack
 
-- **Framework**: TensorFlow
-- **Dataset**: MNIST (from TensorFlow Datasets)
-- **Modeling**: Keras (part of TensorFlow)
-- **Visualization**: Matplotlib for visualizing results
+- **Language:** Python
+- **Framework:** TensorFlow, Keras
+- **Tools:** TensorFlow Datasets, Matplotlib, Jupyter
 
-## How it Works
+## Architecture
 
-1. **Data Loading**: The MNIST dataset is loaded using TensorFlow Datasets (TFDS), split into training and testing datasets.
-2. **Normalization**: The images are normalized by casting to 32-bit floats and scaling pixel values to a range between 0 and 1.
-3. **Model Building**: A simple feedforward neural network model is built using Keras, consisting of a Flatten layer, a Dense layer with 128 neurons, and a Dense output layer for 10 classes (digits 0-9).
-4. **Model Training**: The model is trained using the Adam optimizer and Sparse Categorical Crossentropy loss function for 8 epochs.
-5. **Evaluation**: The model is evaluated on both the training and testing datasets.
-6. **Prediction**: A random prediction is made on the test dataset, and the model’s prediction is compared with the actual label.
+A single notebook, `digitrecognition.ipynb`: load and normalize data, build the model, train, evaluate, then predict.
 
-## Results
+## Getting Started
 
-- **Training vs. Testing Accuracy**: You might observe that the accuracy on the training dataset is higher than the testing dataset. This discrepancy is often due to **overfitting**, where the model performs well on training data but does not generalize as well to unseen test data.
+### Prerequisites
+
+- Python 3
+- Jupyter
+- tensorflow, tensorflow-datasets, matplotlib
+
+### Installation
+
+```sh
+git clone https://github.com/aprameyak/DigitRecognition.git
+cd DigitRecognition
+pip install jupyter tensorflow tensorflow-datasets matplotlib
+```
+
+### Usage
+
+```sh
+jupyter notebook digitrecognition.ipynb
+```
+
+Run the cells in order.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
